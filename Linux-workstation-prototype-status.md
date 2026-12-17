@@ -2,9 +2,9 @@
 
 ## Purpose
 
-This project has been undertaken to provide a "developer desktop" experience that is uniform across all users' deployment-environments. The end state is to provide an automated mechanism for provisioning a STIG-harened, Enterprise Linux 7 "workstation" hostable within arbitrary AWS regions.
+This project has been undertaken to provide a "developer desktop" experience that is uniform across all users' deployment-environments. The end state is to provide an automated mechanism for provisioning a STIG-hardened, Enterprise Linux 7 "workstation" hostable within arbitrary AWS regions.
 
-## Backround
+## Background
 
 The initial expectation was to utilize [AWS Workspaces](https://aws.amazon.com/about-aws/whats-new/2018/06/aws-introduces-amazon-linux-workspaces/) as a foundation. However, due to the following challenges, use of AWS Workspaces has proven to not be a feasible foundation for the common developer desktop:
 
@@ -27,7 +27,7 @@ The remaining sections of this document will cover the details and instructions 
 
 ## EC2 AMI
 
-The spel AMI is the STIG-partioned and FIPS-enabled AWS AMI image approved by primary customer for use in all supported AWS regions.
+The spel AMI is the STIG-partitioned and FIPS-enabled AWS AMI image approved by primary customer for use in all supported AWS regions.
 
 ## CloudFormation
 
@@ -55,7 +55,7 @@ The `ws-tools.sh` installs the following applications/tools.  It references the 
 * [Ruby](https://www.ruby-lang.org/) programming language
 * [Node.JS](https://nodejs.org/) JavaScript runtime engine
 * [Pycharm](https://www.jetbrains.com/pycharm/) integrated development environment for Python
-* [Asciidoctor](https://asciidoctor.org/) document-convertion tool chains 
+* [Asciidoctor](https://asciidoctor.org/) document-conversion tool chains 
 * [Visual Studio Code](https://code.visualstudio.com/docs/setup/linux) integrated development environment
 * [Mongo db Client/Mongo Shell](https://docs.mongodb.com/manual/mongo/) interactive JavaScript interface to MongoDB
 * [MySQL/MySQL Workbench](https://www.mysql.com/products/workbench/) clients for working with MySQL databases

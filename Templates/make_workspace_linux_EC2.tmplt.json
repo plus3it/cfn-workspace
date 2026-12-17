@@ -169,7 +169,6 @@
             "Type": "String"
         },
         "AmiId": {
-            "Default": "",
             "Description": "ID of the AMI to launch",
             "Type": "AWS::EC2::Image::Id"
         },
@@ -275,7 +274,6 @@
             "Type": "List<AWS::EC2::SecurityGroup::Id>"
         },
         "SubnetId": {
-            "Default": "",
             "Description": "ID of the subnet to assign to the instance.",
             "Type": "AWS::EC2::Subnet::Id"
         },
