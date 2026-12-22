@@ -12,17 +12,17 @@ In the interest of full disclosure, the fruits of this automation-effort are ope
 
 ## Testing
 
-This project leverages a fairly bare-bones test-suite performed through Travis CI's [online testing framework](https://travis-ci.org/). As of this contribution-guideline document's last edit date, the only things being tested for are templates' JSON validity and de-linting for shell (BASH) style and syntax checking.
+Pull requests run the `lint.yml` GitHub Actions workflow, which runs the tardigrade-ci lint checks. You can run the same checks locally with `make lint`. They cover JSON validity and style and syntax checking for shell (BASH) scripts, among other file types.
 
-JSON validity is determined with a quick pass through the JQ utility. Validity is a simple pass/fail test. Templates are not otherwise automatically tested for correct funtioning within AWS.
+JSON validity is checked by the `make json/lint` target, which `make lint` includes. Validity is a simple pass/fail test. Templates are not otherwise automatically tested for correct functioning within AWS.
 
-Shell style- and syntax-checking are done via [Koalaman's shellcheck utilities](https://github.com/koalaman/shellcheck) (functionality which is also available via copy/paste at https://www.shellcheck.net/). The current test "recipies" are found in the `.travis.yml` file found in the project's root directory.
+Shell style- and syntax-checking are done via [Koalaman's shellcheck utilities](https://github.com/koalaman/shellcheck) (functionality which is also available via copy/paste at https://www.shellcheck.net/), run by the `make sh/lint` target, which `make lint` includes.
 
 ## Submitting Changes
 
-In general, we prefer changes be offered in the form of tested pull-requests. Prior to opening a pull-request, we also prefer that an associated issue be opened - you can request that you be assigned or otherwise granted ownership in that issue. The submitted pull-request should reference the previously-opened issue. The pull-request should include a clear list of what changes are being offered (read more about [pull requests](http://help.github.com/pull-requests/)). The received PR should show green in Travis (see the above "Testing" section). If the received PR doesn't show green in Travis, it will be rejected. It is, therefore, recommended that prior to submitting a pull request, Travis will have been leveraged to pre-validate changes in the submitter's fork.
+In general, we prefer changes be offered in the form of tested pull-requests. Prior to opening a pull-request, we also prefer that an associated issue be opened - you can request that you be assigned or otherwise granted ownership in that issue. The submitted pull-request should reference the previously-opened issue. The pull-request should include a clear list of what changes are being offered (read more about [pull requests](http://help.github.com/pull-requests/)). The `lint.yml` workflow should pass on the received PR. If it doesn't, the PR will be rejected. It is, therefore, recommended that you run `make lint` prior to submitting a pull request.
 
-Feel free to enhance the Travis-based checks as desired. Modifications to the `.travis.yml` received via a PR will be evaluated for inclusion as necessary. If other testing frameworks are preferred, please feel free to add them via a PR ...ensuring that the overall PR still passes the existing Travis CI framework. Any way you slice it, improvements in testing are great. We would be very glad of receiving and evaluating any testing-enhancements offered.
+Feel free to enhance the lint checks as desired. If other testing frameworks are preferred, please feel free to add them via a PR ...ensuring that the overall PR still passes the existing `lint.yml` workflow. Any way you slice it, improvements in testing are great. We would be very glad of receiving and evaluating any testing-enhancements offered.
 
 Please ensure that commits included in the PR are performed with both clear and concise commit messages. One-line messages are fine for small changes. However, bigger changes should look like this:
 
